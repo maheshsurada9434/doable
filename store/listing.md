@@ -14,6 +14,7 @@ TYPE IT LIKE YOU’D SAY IT
 • Times: 9am, 6:30pm, tonight, noon
 • Repeats: every day, every weekday, every monday, monthly
 • Tags with #, priority with !high / !med / !low, lists with @Work
+• Hinglish works too: “Gym kal subah 7 baje”, “Bill bharna somvar ko”, “har din”
 
 NEVER MISS A THING
 • Reminders at the time of a task, or 5 minutes to 1 day before
@@ -21,8 +22,8 @@ NEVER MISS A THING
 • Repeating tasks schedule the next one automatically when you finish
 
 PLAN YOUR DAY
-• Today shows what’s due and what’s overdue, with a highlighter that fills in as you finish tasks
-• Upcoming groups the next two weeks by day
+• Today opens on a live sky that follows the time of day, with your next task and a countdown to it
+• Upcoming groups the next two weeks by day, or switch to a month calendar that shows how busy each day is
 • Swipe right to complete, swipe left to move a task to tomorrow
 • Drag to put tasks in the order you want
 • Undo for every complete, move and delete
@@ -31,8 +32,9 @@ ORGANISE YOUR WAY
 • Colour-coded lists for work, home, study or anything else
 • Subtasks, notes, tags and three priority levels
 • Search across titles, notes, subtasks and #tags
-• A 25-minute focus timer for any task
-• See your streak and how much you finished this week
+• A focus timer for any task: 15, 25, 45 or 60 minutes
+• Quick actions: one search box to add tasks, jump to a list or change a setting
+• See your streak, your week and an 18-week activity map of what you finished
 
 PRIVATE BY DESIGN
 • No account and no sign-in

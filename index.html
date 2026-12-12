@@ -526,6 +526,22 @@ kbd { font: 600 11px/1 var(--font); padding: 3px 6px; border-radius: 6px; backgr
 .ob-art .chips .pchip { transition: opacity .35s var(--ease-out), transform .45s var(--spring); }
 .ob-art.typing .chips .pchip { opacity: 0; transform: translateY(6px) scale(.9); }
 
+
+/* ---------- phone first ---------- */
+.composer { transition: transform .42s var(--ease-out), opacity .26s ease; }
+.composer.tuck { transform: translateY(64px); opacity: 0; }
+.composer.tuck form { pointer-events: none; }
+@media (max-width: 599px) {
+  .sky { min-height: 292px; padding: 18px 18px 18px; border-radius: 26px; margin-bottom: 20px; }
+  .sky h1 { font-size: clamp(56px, 17vw, 92px); }
+  .sky-sun { width: 46px; height: 46px; }
+  .nextup { margin-top: 14px; }
+  .view-title h1 { font-size: clamp(44px, 13vw, 64px); }
+  dialog.cmdk { margin: calc(10px + var(--sa-top)) auto auto; width: calc(100% - 16px); border-radius: 20px; }
+  .ck-list { max-height: 46dvh; }
+}
+@media (hover: none) { .lcard::after { display: none; } .lcard:hover { transform: none; } }
+
 /* ---------- desktop ---------- */
 @media (min-width: 900px) {
   .app { grid-template-columns: 260px 1fr; }
@@ -878,6 +894,7 @@ const I = {
   close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>',
   cmd: '<svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></svg>',
   left: '<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>',
   right: '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
@@ -1098,7 +1115,7 @@ const isMac = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent)
 function topbar() {
   return `<div class="topbar"><div class="brand"><i></i>Doable</div><div class="top-actions">
     <button class="install" ${installReady() ? '' : 'hidden'} data-act="install">Install app</button>
-    <button class="icon-btn" data-act="cmdk" aria-label="Quick actions" title="Quick actions (${isMac ? '⌘' : 'Ctrl'}+K)">${I.cmd}</button>
+    <button class="icon-btn" data-act="cmdk" aria-label="Quick actions" title="Quick actions (${isMac ? '⌘' : 'Ctrl'}+K)">${I.bolt}</button>
     <button class="icon-btn" data-view="search" aria-label="Search">${I.search}</button>
     <button class="icon-btn" data-view="settings" aria-label="Settings">${I.settings}</button>
   </div></div>`;
@@ -1752,6 +1769,7 @@ function go(view, listId) {
   if (ui.open) closeSheet();
   ui.enter = true;
   renderMain(); renderSide(); renderTabs(); window.scrollTo({ top: 0 }); placeholder();
+  document.getElementById('composer').classList.remove('tuck');
 }
 
 document.addEventListener('click', e => {
@@ -1959,6 +1977,20 @@ document.getElementById('ckq').addEventListener('keydown', e => {
 });
 document.getElementById('ckList').addEventListener('click', e => { const li = e.target.closest('[data-ck]'); if (li) ckRun(+li.dataset.ck); });
 document.getElementById('ckList').addEventListener('pointermove', e => { const li = e.target.closest('[data-ck]'); if (li && +li.dataset.ck !== ckSel) { ckSel = +li.dataset.ck; ckDraw(); } });
+
+// Phones: tuck the composer away while scrolling down, bring it back on the way up.
+(() => {
+  let lastY = window.scrollY, acc = 0;
+  const comp = document.getElementById('composer');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, dy = y - lastY; lastY = y;
+    if (window.innerWidth >= 900 || comp.contains(document.activeElement) || document.getElementById('quick').value) { comp.classList.remove('tuck'); return; }
+    acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
+    const atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 24;
+    if (y < 80 || atEnd || acc < -24) comp.classList.remove('tuck');
+    else if (acc > 36) comp.classList.add('tuck');
+  }, { passive: true });
+})();
 document.getElementById('cmdk').addEventListener('click', e => { if (e.target.id === 'cmdk') e.target.close(); });
 // SpotlightCard, ported in spirit: list cards light up under the pointer.
 document.addEventListener('pointermove', e => {
