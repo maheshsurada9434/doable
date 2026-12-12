@@ -359,7 +359,7 @@ dialog.bsheet::backdrop { background: rgba(8,9,14,.5); }
 .sheet.show { transform: none; }
 .sheet .handle { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
 .sheet-head { display: flex; gap: 12px; align-items: flex-start; }
-.sheet-head textarea { flex: 1; border: none; background: transparent; resize: none; font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; padding: 0; outline: none; min-height: 28px; }
+.sheet-head textarea { flex: 1; border: none; background: transparent; resize: none; font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; padding: 0; outline: none; min-height: 28px; field-sizing: content; }
 .sheet-head.done textarea { color: var(--faint); text-decoration: line-through; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin: 18px 0; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -1519,7 +1519,8 @@ function renderSheet() {
       ${t.done ? '' : `<button class="btn grow" data-act="focus">${I.focus}Focus for ${S().focusLen} min</button>`}
       <button class="btn danger ${t.done ? 'grow' : ''}" data-act="delete" aria-label="Delete task">${I.trash}Delete</button>
     </div>`;
-  autoGrow(document.getElementById('dTitle'));
+  const dt = document.getElementById('dTitle'); autoGrow(dt);
+  requestAnimationFrame(() => requestAnimationFrame(() => autoGrow(dt)));
 }
 function autoGrow(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
 
