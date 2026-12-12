@@ -146,7 +146,8 @@ button { cursor: pointer; transition: background-color var(--t-fast) ease, color
 .nextup .nu-b { min-width: 0; flex: 1; }
 .nextup .nu-in { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; white-space: nowrap; }
 .nextup svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; flex-shrink: 0; }
-@media (min-width: 900px) { .sky { min-height: 360px; padding: 26px 30px 28px; } }
+.sky { min-height: 350px; }
+@media (min-width: 900px) { .cal-d { aspect-ratio: auto; height: 62px; } .sky { min-height: 400px; padding: 26px 30px 28px; } }
 
 /* ---------- motion: split-text rise, staggered entrances, click sparks ---------- */
 /* Ported in spirit from React Bits (SplitText, AnimatedList, ClickSpark, CountUp), written in plain JS/CSS so the app stays one file. */
@@ -503,12 +504,12 @@ kbd { font: 600 11px/1 var(--font); padding: 3px 6px; border-radius: 6px; backgr
 .heat-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
 .heat-head b { font-family: var(--display); font-size: 18px; font-weight: 750; letter-spacing: -0.02em; }
 .heat-head span { font-size: 13px; color: var(--muted); }
-.heat-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; }
+.heat-grid { max-width: 560px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; }
 .heat-grid i { aspect-ratio: 1; border-radius: 4px; background: var(--sunk); }
-.heat-grid i.l1 { background: color-mix(in srgb, var(--accent) 28%, var(--sunk)); }
-.heat-grid i.l2 { background: color-mix(in srgb, var(--accent) 50%, var(--sunk)); }
-.heat-grid i.l3 { background: color-mix(in srgb, var(--accent) 75%, var(--sunk)); }
-.heat-grid i.l4 { background: var(--accent); }
+.heat i.l1 { background: color-mix(in srgb, var(--accent) 28%, var(--sunk)); }
+.heat i.l2 { background: color-mix(in srgb, var(--accent) 50%, var(--sunk)); }
+.heat i.l3 { background: color-mix(in srgb, var(--accent) 75%, var(--sunk)); }
+.heat i.l4 { background: var(--accent); }
 .heat-grid i.now { box-shadow: 0 0 0 1.5px var(--ink); }
 .heat-grid i.fut { visibility: hidden; }
 .enter .heat-grid i { animation: pop2 .5s var(--spring) backwards; animation-delay: calc(var(--c) * 22ms + 250ms); }
@@ -1219,6 +1220,7 @@ const SKY = [
   [0, '#0b1230', '#1a2150', '#33305f', '#eef0ff', '#c9a93a', '#f3efe2'],
   [5, '#232a5c', '#6a5690', '#e8a08a', '#fdf6ff', '#e9c34a', '#ffd9b8'],
   [7, '#f0a07e', '#f9cfa6', '#fdf0dc', '#3a1d10', '#ffdf4f', '#fff1c2'],
+  [8.5, '#8cc2ef', '#c9e3f7', '#fbf0dc', '#10233a', '#ffdf4f', '#fff3cc'],
   [10, '#7db4ea', '#bddcf6', '#eef3ef', '#0f2238', '#ffdf4f', '#fff6d6'],
   [14, '#5d9fe2', '#a8d0f4', '#eaf1f1', '#0e2034', '#ffdf4f', '#fffbe8'],
   [17, '#ee8a5e', '#f5b98a', '#fbe3c4', '#3a1708', '#ffe066', '#ffe1a8'],
@@ -1514,7 +1516,7 @@ function defaultDue(p) {
 function placeholder() {
   const v = ui.view;
   document.getElementById('quick').placeholder = v === 'list' && listOf(ui.listId) ? `Add to ${listOf(ui.listId).name}…` : v === 'today' ? 'Add a task for today…'
-    : v === 'upcoming' && S().upcomingView === 'month' ? `Add to ${relDay(ui.calDay || toKey(addDays(today(), 1)))}…` : 'Try “gym tomorrow 7am”';
+    : v === 'upcoming' && S().upcomingView === 'month' ? `Add to ${relDay(ui.calDay || toKey(addDays(today(), 1))).replace(/^(Today|Tomorrow)$/, m => m.toLowerCase())}…` : 'Try “gym tomorrow 7am”';
 }
 function addTask(text) {
   const p = parse(text);
