@@ -76,6 +76,6 @@ Settings → Pages → Branch: `main`, folder `/ (root)` → Save. Your app goes
 ## 5. Publish on Google Play
 
 - Upload `doable.aab` from a signed release.
-- Use `store/` for screenshots, the feature graphic and listing text, and edit them to match your version.
+- Use `store/` for screenshots, the feature graphic and listing text, and edit them to match your version. `store/play-console.md` has answers ready for the Data safety, content rating and other App content forms.
 - Privacy policy URL: `https://<you>.github.io/<repo>/privacy.html` (once Pages is on). Update the contact link in `privacy.html`.
 - New personal developer accounts must run a closed test with at least 12 testers for 14 days before going public. See Google's [testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465).

@@ -43,7 +43,7 @@ PRIVATE BY DESIGN
 • Export a backup file whenever you like
 
 MADE TO FEEL GOOD
-• Light and dark themes with six accent colours
+• Light and dark themes with a choice of accent colours
 • Gentle vibration and a soft chime when you finish a task (both optional)
 
 Doable is free. Questions or ideas? Use “Send feedback” in Settings.
