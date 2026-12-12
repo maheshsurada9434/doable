@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Doable demo data</title>
+<!-- Fills Doable with demo tasks for store screenshots, then opens the app.
+     Open it from the same site as index.html. It replaces whatever is saved in that browser. -->
+<script>
+const pad = n => String(n).padStart(2, '0');
+const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+const day = n => { const d = new Date(t0); d.setDate(d.getDate() + n); return d; };
+const key = n => { const d = day(n); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+let i = 0; const id = () => 'd' + (++i);
+const T = (title, o = {}) => ({ id: id(), title, notes: '', listId: null, due: null, time: null, remind: null, priority: 0, tags: [], subtasks: [],
+  repeat: null, done: false, doneAt: null, createdAt: Date.now(), order: i * 1000, sample: false, ...o });
+const lists = [
+  { id: 'work', name: 'Work', color: 'cobalt' }, { id: 'home', name: 'Home', color: 'moss' },
+  { id: 'health', name: 'Health', color: 'coral' }, { id: 'study', name: 'Study', color: 'plum' }];
+const tasks = [
+  T('Renew bike insurance', { due: key(-1), listId: 'home', priority: 2, tags: ['bills'] }),
+  T('Team stand-up', { due: key(0), time: '10:00', listId: 'work', repeat: 'weekdays', done: true, doneAt: Date.now() - 3600e3 }),
+  T('Plan the week', { due: key(0), time: '09:30', listId: 'work', priority: 3, tags: ['planning'], done: true, doneAt: Date.now() - 7200e3,
+    subtasks: [{ id: id(), t: 'Review last week', done: true }, { id: id(), t: 'Pick 3 priorities', done: true }, { id: id(), t: 'Block focus time', done: true }] }),
+  T('Call the electrician about the fan', { due: key(0), time: '12:30', remind: 10, listId: 'home' }),
+  T('Pay credit card bill', { due: key(0), listId: 'home', priority: 3, tags: ['bills'], repeat: 'monthly' }),
+  T('Gym, leg day', { due: key(0), time: '18:30', remind: 0, listId: 'health', repeat: 'weekdays', tags: ['fitness'] }),
+  T('Read 20 pages', { due: key(0), time: '21:30', listId: 'study', repeat: 'daily' }),
+  T('Send project update to the team', { due: key(1), time: '11:00', remind: 10, listId: 'work', priority: 1,
+    subtasks: [{ id: id(), t: 'Collect numbers from Priya', done: true }, { id: id(), t: 'Write the summary', done: false }, { id: id(), t: 'Share the deck', done: false }],
+    notes: 'Keep it short: what shipped, what is next, what is blocked.' }),
+  T('Groceries for the week', { due: key(1), listId: 'home', tags: ['shopping'] }),
+  T('Order birthday cake for Maa', { due: key(2), time: '17:00', remind: 60, listId: 'home', priority: 2 }),
+  T('Dentist appointment', { due: key(3), time: '16:00', remind: 60, listId: 'health' }),
+  T('Submit maths assignment', { due: key(5), listId: 'study', priority: 2 }),
+  T('Quarterly review prep', { due: key(8), time: '15:00', listId: 'work', priority: 1 }),
+  T('Book train tickets to Chennai', { due: key(10), listId: 'home' }),
+  T('Mock test, full paper', { due: key(13), time: '07:00', listId: 'study' }),
+  T('Ideas for the blog', { notes: 'Morning routine, budget travel, five apps I use daily.' }),
+];
+// Finished-task history for the streak and the 18-week activity map.
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let d = 1; d < 126; d++) {
+  const n = rnd() < 0.12 ? 0 : Math.floor(rnd() * (d < 30 ? 6 : 4)) + 1;
+  for (let k = 0; k < n; k++) {
+    const at = day(-d); at.setHours(9 + k * 2, 15);
+    tasks.push(T('Done ' + d + '-' + k, { due: key(-d), done: true, doneAt: at.getTime(), listId: lists[k % 4].id }));
+  }
+}
+localStorage.setItem('doable.v1', JSON.stringify({ tasks, lists, samples: false,
+  settings: { theme: 'light', accent: 'pen', defaultReminder: 0, dailySummary: '08:00', haptics: true, sound: true, swipeTip: false, onboarded: true, focusLen: 25, upcomingView: 'month' } }));
+location.replace('../../index.html');
+</script>

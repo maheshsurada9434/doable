@@ -2,7 +2,7 @@
   "appId": "com.maheshsurada.doable",
   "appName": "Doable",
   "webDir": "www",
-  "backgroundColor": "#e9ece6",
+  "backgroundColor": "#f2f2ef",
   "android": {
     "allowMixedContent": false,
     "captureInput": true,

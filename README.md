@@ -31,13 +31,16 @@ It's also a **template**. Fork it, enable one GitHub Action, and you get **your 
 
 | | |
 | --- | --- |
-| ⌨️ **Type it like you'd say it** | `today` `tomorrow` `next friday` `15 oct` `31/12` `in 3 days` · `9am` `6:30pm` `tonight` · `every monday` `daily` `monthly` · `#tags` `!high` `@List` |
+| ⌨️ **Type it like you'd say it** | `today` `tomorrow` `next friday` `15 oct` `31/12` `in 3 days` · `9am` `6:30pm` `tonight` · `every monday` `daily` `monthly` · `#tags` `!high` `@List` · Hinglish too: `kal subah 7 baje` `parso` `har somvar` |
+| 🌅 **A Today screen that follows the sky** | The colours, sun and moon track the real time of day, with your next timed task counting down |
+| ⌘ **Quick actions** | Press Ctrl+K (or ⌘K) to jump anywhere, open a list, switch theme or add a task in one go |
+| 🗓️ **Month calendar** | Upcoming has a month view that shows busy days at a glance. Tap a day and add straight to it |
 | 🧠 **Brain dump** | Paste a whole list (from notes, WhatsApp, anywhere) and every line becomes a task, dates included |
 | 🔔 **Reminders that actually arrive** | Real Android notifications at the time you set, or up to a day before. Optional morning summary |
 | 👆 **Swipe** | Right to finish. Left to push it to tomorrow. Undo for everything |
 | 📸 **Share my day** | A story-sized image of what you got done, ready for Instagram or WhatsApp |
-| 🔥 **Streaks** | Your streak and what you finished this week |
-| ⏱️ **Focus timer** | 25 minutes, one task, nothing else |
+| 🔥 **Streaks and a year-style heatmap** | Your streak, your best streak and 18 weeks of finished tasks |
+| ⏱️ **Focus timer** | 15, 25, 45 or 60 minutes, one task, nothing else |
 | 🗂️ **Lists, subtasks, notes, priorities** | Colour-coded lists, drag to reorder, search across everything |
 | 🌗 **Make it yours** | Light and dark themes, eight accent colours, vibration and sounds you can turn off |
 | 🔒 **Private by design** | Tasks never leave your phone. Export a backup file whenever you like |
